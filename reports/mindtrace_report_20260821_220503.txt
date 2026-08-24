@@ -1,0 +1,15 @@
+MINDTRACE WELLNESS REPORT
+Generated: 2026-08-21 22:05
+Session: 20260821105453
+Stress level: Moderate
+Stress probability: 71.6%
+Burnout risk: 20.8/100
+Focus score: 51.6%
+Distraction score: 0.0%
+Typing speed: 133.7
+Mouse speed: 224.0
+Scroll velocity: 0.0
+Sentiment: POSITIVE (0.98)
+
+Recommendations:
+Take a short break when readings remain elevated. Review the behavioural charts with your own context.

@@ -1,0 +1,10 @@
+streamlit
+plotly
+pandas
+streamlit-autorefresh
+pytorch-tabnet
+torch
+transformers
+nltk
+pynput
+reportlab
