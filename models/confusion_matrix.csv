@@ -1,4 +1,4 @@
 ,High,Low,Moderate
-High,61,5,1
-Low,52,13,3
-Moderate,57,5,3
+High,255,0,0
+Low,0,255,0
+Moderate,0,0,255

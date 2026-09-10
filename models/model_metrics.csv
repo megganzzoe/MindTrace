@@ -1,0 +1,2 @@
+accuracy,precision_macro,recall_macro,f1_macro,roc_auc_macro_ovr,balanced_accuracy,matthews_corrcoef,cohen_kappa,log_loss,test_set_size,mean_single_prediction_latency_ms,std_single_prediction_latency_ms,full_test_batch_ms,throughput_predictions_per_sec,model_file_size_mb,process_rss_mb,used_saved_scaler
+0.0,0.0,0.0,0.0,0.26145072408048187,0.0,-0.5,-0.5,15.263773918151855,765,5.564235998317599,2.3519678767170284,33.29499997198582,22976.42290565147,0.4677610397338867,355.30859375,True

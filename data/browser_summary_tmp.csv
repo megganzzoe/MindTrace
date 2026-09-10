@@ -1,0 +1,118 @@
+timestamp,active_app,window_title,active_category,tab_duration,tab_switches,productivity_ratio,education_ratio,coding_ratio,social_media_ratio,entertainment_ratio,shopping_ratio,career_ratio,search_ratio,late_night_ratio,active_screen_minutes
+2026-09-09T21:32:59,unknown,try - mindtrace - visual studio code,Coding,45.87,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,29.81
+2026-09-09T21:33:00,unknown,try - mindtrace - visual studio code,Coding,46.89,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,29.83
+2026-09-09T21:33:01,unknown,try - mindtrace - visual studio code,Coding,47.92,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,29.85
+2026-09-09T21:33:02,unknown,try - mindtrace - visual studio code,Coding,48.94,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,29.87
+2026-09-09T21:33:03,unknown,try - mindtrace - visual studio code,Coding,49.95,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,29.88
+2026-09-09T21:33:04,unknown,try - mindtrace - visual studio code,Coding,50.97,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,29.9
+2026-09-09T21:33:05,unknown,try - mindtrace - visual studio code,Coding,51.99,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,29.92
+2026-09-09T21:33:06,unknown,try - mindtrace - visual studio code,Coding,53.01,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,29.93
+2026-09-09T21:33:07,unknown,try - mindtrace - visual studio code,Coding,54.03,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,29.95
+2026-09-09T21:33:08,unknown,try - mindtrace - visual studio code,Coding,55.05,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,29.97
+2026-09-09T21:33:09,unknown,try - mindtrace - visual studio code,Coding,56.07,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,29.98
+2026-09-09T21:33:10,unknown,try - mindtrace - visual studio code,Coding,57.1,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,30.0
+2026-09-09T21:33:11,unknown,try - mindtrace - visual studio code,Coding,58.12,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,30.02
+2026-09-09T21:33:12,unknown,try - mindtrace - visual studio code,Coding,59.14,61.0,0.0,0.0,32.53,67.47,0.0,0.0,0.0,0.0,0.0,30.04
+2026-09-09T21:33:13,unknown,try - mindtrace - visual studio code,Coding,60.15,61.0,0.0,0.0,32.88,67.12,0.0,0.0,0.0,0.0,0.0,30.05
+2026-09-09T21:33:14,unknown,try - mindtrace - visual studio code,Coding,61.18,61.0,0.0,0.0,33.22,66.78,0.0,0.0,0.0,0.0,0.0,30.07
+2026-09-09T21:33:15,unknown,try - mindtrace - visual studio code,Coding,62.19,61.0,0.0,0.0,33.56,66.44,0.0,0.0,0.0,0.0,0.0,30.09
+2026-09-09T21:33:16,unknown,try - mindtrace - visual studio code,Coding,63.22,61.0,0.0,0.0,33.9,66.1,0.0,0.0,0.0,0.0,0.0,30.1
+2026-09-09T21:33:17,unknown,try - mindtrace - visual studio code,Coding,64.24,61.0,0.0,0.0,34.25,65.75,0.0,0.0,0.0,0.0,0.0,30.12
+2026-09-09T21:33:18,unknown,try - mindtrace - visual studio code,Coding,65.27,61.0,0.0,0.0,34.59,65.41,0.0,0.0,0.0,0.0,0.0,30.14
+2026-09-09T21:33:19,unknown,try - mindtrace - visual studio code,Coding,66.3,61.0,0.0,0.0,34.93,65.07,0.0,0.0,0.0,0.0,0.0,30.16
+2026-09-09T21:33:20,unknown,try - mindtrace - visual studio code,Coding,67.32,61.0,0.0,0.0,35.27,64.73,0.0,0.0,0.0,0.0,0.0,30.17
+2026-09-09T21:33:21,unknown,try - mindtrace - visual studio code,Coding,68.35,61.0,0.0,0.0,35.62,64.38,0.0,0.0,0.0,0.0,0.0,30.19
+2026-09-09T21:33:22,unknown,try - mindtrace - visual studio code,Coding,69.38,61.0,0.0,0.0,35.96,64.04,0.0,0.0,0.0,0.0,0.0,30.21
+2026-09-09T21:33:23,unknown,try - mindtrace - visual studio code,Coding,70.4,61.0,0.0,0.0,36.3,63.7,0.0,0.0,0.0,0.0,0.0,30.22
+2026-09-09T21:33:24,unknown,try - mindtrace - visual studio code,Coding,71.42,61.0,0.0,0.0,36.64,63.36,0.0,0.0,0.0,0.0,0.0,30.24
+2026-09-09T21:33:25,unknown,try - mindtrace - visual studio code,Coding,72.44,61.0,0.0,0.0,36.99,63.01,0.0,0.0,0.0,0.0,0.0,30.26
+2026-09-09T21:33:26,unknown,try - mindtrace - visual studio code,Coding,73.45,61.0,0.0,0.0,37.33,62.67,0.0,0.0,0.0,0.0,0.0,30.27
+2026-09-09T21:33:27,unknown,try - mindtrace - visual studio code,Coding,74.47,61.0,0.0,0.0,37.67,62.33,0.0,0.0,0.0,0.0,0.0,30.29
+2026-09-09T21:33:28,unknown,try - mindtrace - visual studio code,Coding,75.49,61.0,0.0,0.0,38.01,61.99,0.0,0.0,0.0,0.0,0.0,30.31
+2026-09-09T21:33:29,unknown,try - mindtrace - visual studio code,Coding,76.52,61.0,0.0,0.0,38.36,61.64,0.0,0.0,0.0,0.0,0.0,30.33
+2026-09-09T21:33:30,unknown,try - mindtrace - visual studio code,Coding,77.55,61.0,0.0,0.0,38.7,61.3,0.0,0.0,0.0,0.0,0.0,30.34
+2026-09-09T21:33:31,unknown,try - mindtrace - visual studio code,Coding,78.57,61.0,0.0,0.0,39.04,60.96,0.0,0.0,0.0,0.0,0.0,30.36
+2026-09-09T21:33:32,unknown,try - mindtrace - visual studio code,Coding,79.58,61.0,0.0,0.0,39.38,60.62,0.0,0.0,0.0,0.0,0.0,30.38
+2026-09-09T21:33:33,unknown,try - mindtrace - visual studio code,Coding,80.6,61.0,0.0,0.0,39.73,60.27,0.0,0.0,0.0,0.0,0.0,30.39
+2026-09-09T21:33:35,unknown,try - mindtrace - visual studio code,Coding,81.62,61.0,0.0,0.0,40.07,59.93,0.0,0.0,0.0,0.0,0.0,30.41
+2026-09-09T21:33:36,unknown,try - mindtrace - visual studio code,Coding,82.64,61.0,0.0,0.0,40.41,59.59,0.0,0.0,0.0,0.0,0.0,30.43
+2026-09-09T21:33:37,unknown,try - mindtrace - visual studio code,Coding,83.66,61.0,0.0,0.0,40.75,59.25,0.0,0.0,0.0,0.0,0.0,30.44
+2026-09-09T21:33:38,unknown,try - mindtrace - visual studio code,Coding,84.67,61.0,0.0,0.0,41.1,58.9,0.0,0.0,0.0,0.0,0.0,30.46
+2026-09-09T21:33:39,unknown,try - mindtrace - visual studio code,Coding,85.69,61.0,0.0,0.0,41.44,58.56,0.0,0.0,0.0,0.0,0.0,30.48
+2026-09-09T21:33:40,unknown,try - mindtrace - visual studio code,Coding,86.71,61.0,0.0,0.0,41.78,58.22,0.0,0.0,0.0,0.0,0.0,30.5
+2026-09-09T21:33:41,unknown,try - mindtrace - visual studio code,Coding,87.72,61.0,0.0,0.0,42.12,57.88,0.0,0.0,0.0,0.0,0.0,30.51
+2026-09-09T21:33:42,unknown,try - mindtrace - visual studio code,Coding,88.75,61.0,0.0,0.0,42.47,57.53,0.0,0.0,0.0,0.0,0.0,30.53
+2026-09-09T21:33:43,unknown,try - mindtrace - visual studio code,Coding,89.76,61.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.55
+2026-09-09T21:33:44,unknown,(2) instagram • messages - google chrome,Social Media,0.0,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.56
+2026-09-09T21:33:45,unknown,(2) instagram • messages - google chrome,Social Media,1.04,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.58
+2026-09-09T21:33:46,unknown,(2) instagram • messages - google chrome,Social Media,2.08,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.6
+2026-09-09T21:33:47,unknown,(2) instagram • messages - google chrome,Social Media,3.11,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.62
+2026-09-09T21:33:48,unknown,(2) instagram • messages - google chrome,Social Media,4.14,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.63
+2026-09-09T21:33:49,unknown,(2) instagram • messages - google chrome,Social Media,5.18,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.65
+2026-09-09T21:33:50,unknown,(2) instagram • messages - google chrome,Social Media,6.22,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.67
+2026-09-09T21:33:51,unknown,(2) instagram • messages - google chrome,Social Media,7.25,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.68
+2026-09-09T21:33:52,unknown,(2) instagram • messages - google chrome,Social Media,8.28,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.7
+2026-09-09T21:33:53,unknown,(2) instagram • messages - google chrome,Social Media,9.31,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.72
+2026-09-09T21:33:54,unknown,(2) instagram • messages - google chrome,Social Media,10.33,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.74
+2026-09-09T21:33:55,unknown,(2) instagram • messages - google chrome,Social Media,11.4,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.75
+2026-09-09T21:33:56,unknown,(2) instagram • messages - google chrome,Social Media,12.45,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.77
+2026-09-09T21:33:57,unknown,(2) instagram • messages - google chrome,Social Media,13.49,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.79
+2026-09-09T21:33:58,unknown,(2) instagram • messages - google chrome,Social Media,14.51,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.81
+2026-09-09T21:33:59,unknown,(2) instagram • messages - google chrome,Social Media,15.55,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.82
+2026-09-09T21:34:00,unknown,(2) instagram • messages - google chrome,Social Media,16.59,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.84
+2026-09-09T21:34:01,unknown,(2) instagram • messages - google chrome,Social Media,17.62,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.86
+2026-09-09T21:34:02,unknown,(2) instagram • messages - google chrome,Social Media,18.65,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.87
+2026-09-09T21:34:03,unknown,(2) instagram • messages - google chrome,Social Media,19.68,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.89
+2026-09-09T21:34:04,unknown,(2) instagram • messages - google chrome,Social Media,20.71,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.91
+2026-09-09T21:34:05,unknown,(2) instagram • messages - google chrome,Social Media,21.73,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.93
+2026-09-09T21:34:06,unknown,(2) instagram • messages - google chrome,Social Media,22.76,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.94
+2026-09-09T21:34:07,unknown,(2) instagram • messages - google chrome,Social Media,23.78,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.96
+2026-09-09T21:34:08,unknown,(2) instagram • messages - google chrome,Social Media,24.82,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.98
+2026-09-09T21:34:10,unknown,(2) instagram • messages - google chrome,Social Media,25.84,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,30.99
+2026-09-09T21:34:11,unknown,(2) instagram • messages - google chrome,Social Media,26.87,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.01
+2026-09-09T21:34:12,unknown,(2) instagram • messages - google chrome,Social Media,27.91,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.03
+2026-09-09T21:34:13,unknown,(2) instagram • messages - google chrome,Social Media,28.98,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.05
+2026-09-09T21:34:14,unknown,(2) instagram • messages - google chrome,Social Media,30.01,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.06
+2026-09-09T21:34:15,unknown,(2) instagram • messages - google chrome,Social Media,31.03,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.08
+2026-09-09T21:34:16,unknown,(2) instagram • messages - google chrome,Social Media,32.07,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.1
+2026-09-09T21:34:17,unknown,(2) instagram • messages - google chrome,Social Media,33.11,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.12
+2026-09-09T21:34:18,unknown,(2) instagram • messages - google chrome,Social Media,34.14,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.13
+2026-09-09T21:34:19,unknown,(2) instagram • messages - google chrome,Social Media,35.17,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.15
+2026-09-09T21:34:20,unknown,(2) instagram • messages - google chrome,Social Media,36.21,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.17
+2026-09-09T21:34:21,unknown,(2) instagram • messages - google chrome,Social Media,37.26,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.18
+2026-09-09T21:34:22,unknown,(2) instagram • messages - google chrome,Social Media,38.3,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.2
+2026-09-09T21:34:23,unknown,(2) instagram • messages - google chrome,Social Media,39.35,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.22
+2026-09-09T21:34:24,unknown,(2) instagram • messages - google chrome,Social Media,40.38,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.24
+2026-09-09T21:34:25,unknown,(2) instagram • messages - google chrome,Social Media,41.43,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.25
+2026-09-09T21:34:26,unknown,(2) instagram • messages - google chrome,Social Media,42.48,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.27
+2026-09-09T21:34:27,unknown,(2) instagram • messages - google chrome,Social Media,43.51,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.29
+2026-09-09T21:34:28,unknown,(2) instagram • messages - google chrome,Social Media,44.55,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.31
+2026-09-09T21:34:29,unknown,(2) instagram • messages - google chrome,Social Media,45.57,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.32
+2026-09-09T21:34:30,unknown,(2) instagram • messages - google chrome,Social Media,46.6,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.34
+2026-09-09T21:34:31,unknown,(2) instagram • messages - google chrome,Social Media,47.63,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.36
+2026-09-09T21:34:32,unknown,(2) instagram • messages - google chrome,Social Media,48.67,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.37
+2026-09-09T21:34:33,unknown,(2) instagram • messages - google chrome,Social Media,49.69,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.39
+2026-09-09T21:34:34,unknown,(2) instagram • messages - google chrome,Social Media,50.73,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.41
+2026-09-09T21:34:35,unknown,(2) instagram • messages - google chrome,Social Media,51.76,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.43
+2026-09-09T21:34:36,unknown,(2) instagram • messages - google chrome,Social Media,52.8,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.44
+2026-09-09T21:34:38,unknown,(2) instagram • messages - google chrome,Social Media,53.83,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.46
+2026-09-09T21:34:39,unknown,(2) instagram • messages - google chrome,Social Media,54.87,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.48
+2026-09-09T21:34:40,unknown,(2) instagram • messages - google chrome,Social Media,55.9,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.49
+2026-09-09T21:34:41,unknown,(2) instagram • messages - google chrome,Social Media,56.93,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.51
+2026-09-09T21:34:42,unknown,(2) instagram • messages - google chrome,Social Media,57.97,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.53
+2026-09-09T21:34:43,unknown,(2) instagram • messages - google chrome,Social Media,58.99,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.55
+2026-09-09T21:34:44,unknown,(2) instagram • messages - google chrome,Social Media,60.03,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.56
+2026-09-09T21:34:45,unknown,(2) instagram • messages - google chrome,Social Media,61.11,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.58
+2026-09-09T21:34:46,unknown,(2) instagram • messages - google chrome,Social Media,62.13,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.6
+2026-09-09T21:34:47,unknown,(2) instagram • messages - google chrome,Social Media,63.18,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.62
+2026-09-09T21:34:48,unknown,(2) instagram • messages - google chrome,Social Media,64.21,62.0,0.0,0.0,42.81,57.19,0.0,0.0,0.0,0.0,0.0,31.63
+2026-09-09T21:34:49,unknown,try - mindtrace - visual studio code,Coding,0.0,63.0,0.0,0.0,43.15,56.85,0.0,0.0,0.0,0.0,0.0,31.65
+2026-09-09T21:34:50,unknown,try - mindtrace - visual studio code,Coding,1.01,63.0,0.0,0.0,43.49,56.51,0.0,0.0,0.0,0.0,0.0,31.67
+2026-09-09T21:34:51,unknown,try - mindtrace - visual studio code,Coding,2.04,63.0,0.0,0.0,43.84,56.16,0.0,0.0,0.0,0.0,0.0,31.68
+2026-09-09T21:34:52,unknown,try - mindtrace - visual studio code,Coding,3.08,63.0,0.0,0.0,44.18,55.82,0.0,0.0,0.0,0.0,0.0,31.7
+2026-09-09T21:34:53,unknown,try - mindtrace - visual studio code,Coding,4.11,63.0,0.0,0.0,44.52,55.48,0.0,0.0,0.0,0.0,0.0,31.72
+2026-09-09T21:34:54,unknown,try - mindtrace - visual studio code,Coding,5.14,63.0,0.0,0.0,44.86,55.14,0.0,0.0,0.0,0.0,0.0,31.74
+2026-09-09T21:34:55,unknown,try - mindtrace - visual studio code,Coding,6.16,63.0,0.0,0.0,45.21,54.79,0.0,0.0,0.0,0.0,0.0,31.75
+2026-09-09T21:34:56,unknown,try - mindtrace - visual studio code,Coding,7.18,63.0,0.0,0.0,45.55,54.45,0.0,0.0,0.0,0.0,0.0,31.77
+2026-09-09T21:34:57,unknown,try - mindtrace - visual studio code,Coding,8.19,63.0,0.0,0.0,45.89,54.11,0.0,0.0,0.0,0.0,0.0,31.79
+2026-09-09T21:34:58,unknown,try - mindtrace - visual studio code,Coding,9.21,63.0,0.0,0.0,46.23,53.77,0.0,0.0,0.0,0.0,0.0,31.8

@@ -26,11 +26,11 @@ training_data = pd.read_csv("data/training_dataset.csv")
 # Make prediction columns the correct datatype
 dataset["stress_level"] = dataset.get("stress_level", "").astype("object")
 dataset["stress_probability"] = pd.to_numeric(
-    dataset.get("stress_probability", 0), errors="coerce"
-).fillna(0.0)
+    dataset.get("stress_probability", pd.Series(0, index=dataset.index)), errors="coerce"
+).fillna(0.0).astype(float)
 dataset["burnout_risk_index"] = pd.to_numeric(
-    dataset.get("burnout_risk_index", 0), errors="coerce"
-).fillna(0.0)
+    dataset.get("burnout_risk_index", pd.Series(0, index=dataset.index)), errors="coerce"
+).fillna(0.0).astype(float)
 
 # -----------------------------
 # Add missing session columns

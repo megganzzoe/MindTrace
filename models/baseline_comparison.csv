@@ -1,0 +1,7 @@
+model,accuracy,precision_macro,recall_macro,f1_macro,roc_auc_macro_ovr
+Logistic Regression,1.0,1.0,1.0,1.0,1.0
+Decision Tree,1.0,1.0,1.0,1.0,1.0
+Random Forest,1.0,1.0,1.0,1.0,1.0
+SVM,1.0,1.0,1.0,1.0,1.0
+MLP,1.0,1.0,1.0,1.0,1.0
+TabNet (MindTrace),0.0,0.0,0.0,0.0,0.2614507240804818

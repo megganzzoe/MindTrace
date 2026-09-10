@@ -28,9 +28,6 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-# Refresh dashboard every 2 seconds
-st_autorefresh(interval=2000, key="mindtrace_live")
-
 # ----------------------------------------------------------
 # DESIGN TOKENS
 # Palette inspired by clinical-grade observability tooling —
@@ -110,88 +107,73 @@ def read_latest_metric(name):
     frame = read_csv(name)
     return frame.iloc[-1].to_dict() if not frame.empty else {}
 
-def tracker_signature():
-    paths = [DATA_DIR / name for name in (
-        "keyboard_metrics.csv", "mouse_metrics.csv", "browser_summary.csv", "text_metrics.csv"
-    )]
-    signature = "|".join(f"{path}:{path.stat().st_mtime_ns}" for path in paths if path.exists())
-    return hashlib.sha1(signature.encode("utf-8")).hexdigest()
-
-def build_live_snapshot(base_row):
-    snapshot = base_row.copy()
-    keyboard = read_latest_metric("keyboard_metrics.csv")
-    mouse = read_latest_metric("mouse_metrics.csv")
-    browser_summary = read_latest_metric("browser_summary.csv")
-    text = read_latest_metric("text_metrics.csv")
-    for source, target in (
-        (keyboard, {"idle_ratio": "keyboard_idle_ratio"}),
-        (mouse, {"idle_mouse_ratio": "mouse_idle_ratio"}),
-        (browser_summary, {}),
-        (text, {}),
-    ):
-        for key, value in source.items():
-            snapshot[target.get(key, key)] = value
-    snapshot["timestamp"] = datetime.now().isoformat(timespec="seconds")
-    snapshot["focus_score"] = compute_focus(snapshot)
-    snapshot["distraction_score"] = round(min(
-        float(snapshot.get("social_media_ratio", 0))
-        + float(snapshot.get("entertainment_ratio", 0))
-        + float(snapshot.get("shopping_ratio", 0)), 100
-    ), 1)
-    return snapshot
-
-def update_live_history(base_row):
-    snapshot = build_live_snapshot(base_row)
-    columns = [
-        "timestamp", "stress_probability", "stress_level", "burnout_risk_index",
-        "focus_score", "distraction_score", "typing_speed", "mouse_speed", "scroll_velocity",
-        "keyboard_idle_ratio", "mouse_idle_ratio", "sentiment_label", "sentiment_score"
-    ]
-    record = {column: snapshot.get(column, 0) for column in columns}
-    history = read_csv("live_stress.csv", columns)
-    history = pd.concat([history, pd.DataFrame([record])], ignore_index=True).tail(300)
-    history.to_csv(LIVE_PATH, index=False)
-    return history
-
-def try_run_prediction():
-    model_path = MODEL_DIR / "mindtrace_tabnet.zip"
-    if not model_path.exists() or importlib.util.find_spec("pytorch_tabnet") is None:
-        return False, "Prediction engine unavailable"
-    try:
-        result = subprocess.run(
-            [sys.executable, str(BASE_DIR / "prediction" / "predict.py")],
-            cwd=BASE_DIR, capture_output=True, text=True, timeout=45
-        )
-        return result.returncode == 0, "Prediction engine online" if result.returncode == 0 else "Prediction engine error"
-    except (OSError, subprocess.TimeoutExpired):
-        return False, "Prediction engine timeout"
-
 dataset = read_csv("mindtrace_dataset.csv")
+live_history = read_csv("live_stress.csv")
+live_features = read_csv("live_features.csv")
 browser = read_csv("browser_metrics.csv", ["Category", "Visit_Count", "Usage_Percentage"])
 importance_path = MODEL_DIR / "feature_importance.csv"
 importance = pd.read_csv(importance_path) if importance_path.exists() else pd.DataFrame()
 
-if dataset.empty:
+if dataset.empty and live_history.empty:
     st.error("No MindTrace session data is available yet. Start the trackers and refresh this page.")
     st.stop()
 
-latest = dataset.iloc[-1]
+latest = dataset.iloc[-1].copy() if not dataset.empty else pd.Series(dtype=object)
+if not live_features.empty:
+    latest = latest.combine_first(live_features.iloc[-1])
+    latest.update(live_features.iloc[-1])
+if not live_history.empty:
+    latest = latest.combine_first(live_history.iloc[-1])
+    latest.update(live_history.iloc[-1])
+
+defaults = {
+    "session_id": "live-session",
+    "date": datetime.now().strftime("%Y-%m-%d"),
+    "time": datetime.now().strftime("%H:%M:%S"),
+    "stress_level": "Unknown",
+    "stress_probability": 0.0,
+    "burnout_risk_index": latest.get("burnout_risk", 0.0),
+    "sentiment_label": "UNKNOWN",
+    "word_count": 0,
+    "avg_sentence_length": 0.0,
+    "caps_ratio": 0.0,
+    "exclamation_count": 0,
+    "question_count": 0,
+    "lexical_diversity": 0.0,
+    "backspace_count": 0,
+    "average_pause": 0.0,
+    "average_key_hold": 0.0,
+    "click_count": 0,
+    "movement_entropy": 0.0,
+}
+for column, value in defaults.items():
+    if column not in latest.index or pd.isna(latest[column]):
+        latest[column] = value
+
 previous = dataset.iloc[-2] if len(dataset) > 1 else None
 
-if "prediction_tracker_signature" not in st.session_state:
-    st.session_state.prediction_tracker_signature = tracker_signature()
-prediction_status = "Prediction engine online" if importlib.util.find_spec("pytorch_tabnet") else "Snapshot mode"
-if tracker_signature() != st.session_state.prediction_tracker_signature:
-    _, prediction_status = try_run_prediction()
-    dataset = read_csv("mindtrace_dataset.csv")
-    latest = dataset.iloc[-1]
-    previous = dataset.iloc[-2] if len(dataset) > 1 else None
-    st.session_state.prediction_tracker_signature = tracker_signature()
+prediction_status = "Waiting for live prediction engine"
+live_age_seconds = None
+live_nonzero_features = 0
+if not live_history.empty:
+    live_timestamp = pd.to_datetime(live_history.iloc[-1].get("timestamp"), errors="coerce")
+    if pd.notna(live_timestamp):
+        live_age_seconds = max(0.0, (pd.Timestamp.now() - live_timestamp).total_seconds())
+    live_nonzero_features = sum(
+        float(value) != 0
+        for column, value in live_features.iloc[-1].items()
+        if column not in {"timestamp", "distraction_score"}
+        and pd.notna(value)
+    ) if not live_features.empty else 0
+    if live_age_seconds is not None and live_age_seconds <= 15:
+        prediction_status = "Live prediction engine online"
+    else:
+        prediction_status = f"Live prediction stale ({live_age_seconds:.0f}s old)"
 
 last_updated = datetime.now()
-dataset_path = DATA_DIR / "mindtrace_dataset.csv"
-if dataset_path.exists():
-    last_updated = datetime.fromtimestamp(dataset_path.stat().st_mtime)
+live_paths = [path for path in (LIVE_PATH, DATA_DIR / "live_features.csv") if path.exists()]
+if live_paths:
+    last_updated = max(datetime.fromtimestamp(path.stat().st_mtime) for path in live_paths)
 
 stress = latest["stress_level"]
 confidence = float(latest["stress_probability"])
@@ -274,6 +256,31 @@ def wellness_pdf():
     document.build(story)
     return output.getvalue()
 
+def live_accuracy_data():
+    predictions = read_csv("live_stress.csv")
+    truth = read_csv("live_ground_truth.csv")
+    if predictions.empty or truth.empty:
+        return pd.DataFrame()
+    required_prediction = {"timestamp", "stress_level"}
+    required_truth = {"timestamp", "ground_truth_stress_level"}
+    if not required_prediction.issubset(predictions.columns) or not required_truth.issubset(truth.columns):
+        return pd.DataFrame()
+    evaluated = predictions[list(required_prediction)].merge(
+        truth[list(required_truth)].drop_duplicates("timestamp", keep="last"),
+        on="timestamp",
+        how="inner",
+    )
+    if evaluated.empty:
+        return evaluated
+    evaluated = evaluated.rename(columns={
+        "stress_level": "Predicted",
+        "ground_truth_stress_level": "Actual",
+    })
+    evaluated["Correct"] = evaluated["Predicted"] == evaluated["Actual"]
+    evaluated["Sample"] = range(1, len(evaluated) + 1)
+    evaluated["Cumulative accuracy"] = evaluated["Correct"].expanding().mean() * 100
+    return evaluated
+
 def analyze_journal(text):
     lowered = text.lower()
     emotion_terms = {
@@ -343,8 +350,7 @@ focus_score = compute_focus(latest)
 focus_prev = compute_focus(previous) if previous is not None else None
 burnout_prev = float(previous["burnout_risk_index"]) if previous is not None else None
 confidence_prev = float(previous["stress_probability"]) if previous is not None else None
-live_history = update_live_history(latest)
-live_latest = live_history.iloc[-1]
+live_latest = live_history.iloc[-1] if not live_history.empty else latest
 
 # ----------------------------------------------------------
 # GLOBAL CSS
@@ -611,6 +617,7 @@ with st.sidebar:
         PERSONAL WELLBEING MONITOR
     </div>
     """, unsafe_allow_html=True)
+    st.caption(f"{prediction_status} · {live_nonzero_features} active features")
 
     sections = [
         ("Overview", "⌂"),
@@ -842,6 +849,22 @@ if active_section == "Live Monitoring":
     if live.empty:
         st.warning("No live predictions available.")
         st.stop()
+
+    # The live predictor uses burnout_risk; older dashboard rows used the longer name.
+    if "burnout_risk" in live.columns:
+        if "burnout_risk_index" not in live.columns:
+            live["burnout_risk_index"] = live["burnout_risk"]
+        else:
+            live["burnout_risk_index"] = live["burnout_risk_index"].fillna(live["burnout_risk"])
+
+    numeric_columns = [
+        "stress_probability", "burnout_risk_index", "focus_score",
+        "typing_speed", "mouse_speed", "scroll_velocity",
+        "keyboard_idle_ratio", "mouse_idle_ratio",
+    ]
+    for column in numeric_columns:
+        if column in live.columns:
+            live[column] = pd.to_numeric(live[column], errors="coerce").fillna(0)
 
     latest = live.iloc[-1]
 
@@ -1089,6 +1112,43 @@ if active_section == "Reports":
     line.update_xaxes(title="Session time")
     theme(line, height=380)
     st.plotly_chart(line, width="stretch")
+    st.markdown("### Live prediction accuracy")
+    evaluated_live = live_accuracy_data()
+    if evaluated_live.empty:
+        st.info("No live accuracy graph is available yet. Label a prediction with an independent stress level using evaluate_realtime.py, then refresh this page.")
+    else:
+        accuracy_value = evaluated_live["Correct"].mean() * 100
+        accuracy_col, samples_col = st.columns(2)
+        accuracy_col.metric("Live accuracy", f"{accuracy_value:.1f}%")
+        samples_col.metric("Labeled predictions", len(evaluated_live))
+
+        accuracy_fig = px.line(
+            evaluated_live,
+            x="Sample",
+            y="Cumulative accuracy",
+            markers=True,
+            title="Cumulative accuracy on labeled live data",
+        )
+        accuracy_fig.update_yaxes(range=[0, 100], title="Accuracy (%)")
+        accuracy_fig.update_xaxes(title="Labeled prediction")
+        accuracy_fig.update_traces(line_color=TEAL, marker=dict(size=8))
+        theme(accuracy_fig, height=300)
+        st.plotly_chart(accuracy_fig, width="stretch")
+
+        confusion = pd.crosstab(
+            evaluated_live["Actual"],
+            evaluated_live["Predicted"],
+            dropna=False,
+        ).reindex(index=["High", "Moderate", "Low"], columns=["High", "Moderate", "Low"], fill_value=0)
+        confusion_fig = px.imshow(
+            confusion,
+            text_auto=True,
+            color_continuous_scale=[[0, PANEL], [1, TEAL]],
+            title="Live-data confusion matrix",
+            labels={"x": "Predicted", "y": "Actual", "color": "Count"},
+        )
+        theme(confusion_fig, height=320)
+        st.plotly_chart(confusion_fig, width="stretch")
     report_text = wellness_report_text()
     report_csv = pd.DataFrame([{
         "timestamp": datetime.now().isoformat(timespec="seconds"), "session_id": latest["session_id"],
@@ -1108,7 +1168,13 @@ if active_section == "Reports":
     with export_right:
         pdf_bytes = wellness_pdf()
         if pdf_bytes:
-            st.download_button("Download wellness PDF", pdf_bytes, file_name="mindtrace_wellness_report.pdf", mime="application/pdf")
+            st.download_button(
+                "Download PDF report",
+                pdf_bytes,
+                file_name=f"mindtrace_wellness_report_{report_stamp}.pdf",
+                mime="application/pdf",
+                key="download_wellness_pdf",
+            )
         else:
             st.info("Install reportlab to enable PDF export.")
     saved_reports = sorted(REPORTS_DIR.glob("mindtrace_report_*.txt"), reverse=True)

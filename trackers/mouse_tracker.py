@@ -5,6 +5,7 @@ import threading
 import time
 from collections import deque
 
+import numpy as np
 from pynput import mouse
 
 try:
@@ -13,26 +14,27 @@ except ImportError:
     from stream_utils import append_rolling_csv
 
 
+# =========================================================
+# MindTrace V2 - Real-Time Mouse Behaviour Tracker
+# =========================================================
+
 WINDOW_SECONDS = 3
 
 MOUSE_COLUMNS = [
     "timestamp",
     "mouse_speed",
+    "mouse_acceleration",
+    "mouse_jitter",
     "cursor_distance",
     "scroll_velocity",
-    "scroll_direction_changes",
+    "movement_entropy",
+    "mouse_idle_ratio",
+    "click_rate",
     "left_clicks",
     "right_clicks",
-    "middle_clicks",
-    "click_rate",
-    "movement_acceleration",
-    "micro_movements",
-    "mouse_jitter",
     "movement_bursts",
-    "mouse_idle_ratio",
-    "active_time",
-    "idle_time",
-    "session_duration_sec",
+    "micro_movements",
+    "session_duration_sec"
 ]
 
 
@@ -41,100 +43,125 @@ class MouseTracker:
     def __init__(self, interval=1):
         self.interval = interval
 
-        self.stop_event = threading.Event()
-
         self.events = deque()
 
         self.lock = threading.Lock()
 
-        self.last_position = None
-        self.last_move_time = time.time()
-
-        self.last_scroll_direction = 0
-        self.direction_changes = 0
-
-        self.left = 0
-        self.right = 0
-        self.middle = 0
+        self.stop_event = threading.Event()
 
         self.start_time = time.time()
 
-        self.previous_speed = 0
+        self.last_position = None
+        self.last_move_time = None
+        self.last_speed = 0
 
-    def trim(self):
-        cutoff = time.time() - WINDOW_SECONDS
+        self.left_clicks = 0
+        self.right_clicks = 0
+
+        self.scroll_events = []
+
+    # -----------------------------------------------------
+
+    def trim_events(self, now):
+        cutoff = now - WINDOW_SECONDS
+
         while self.events and self.events[0]["time"] < cutoff:
             self.events.popleft()
 
+        self.scroll_events = [
+            s for s in self.scroll_events if s["time"] >= cutoff
+        ]
+
+    # -----------------------------------------------------
+
     def on_move(self, x, y):
+
         now = time.time()
 
         with self.lock:
 
-            if self.last_position is not None:
-                px, py = self.last_position
-                distance = math.hypot(x - px, y - py)
-                dt = max(now - self.last_move_time, 0.001)
+            if self.last_position is None:
+                self.last_position = (x, y)
+                self.last_move_time = now
+                return
 
-                self.events.append({
-                    "time": now,
-                    "type": "move",
-                    "distance": distance,
-                    "speed": distance / dt
-                })
+            dx = x - self.last_position[0]
+            dy = y - self.last_position[1]
 
+            distance = math.sqrt(dx ** 2 + dy ** 2)
+
+            delta = max(now - self.last_move_time, 0.02)   # Ignore unrealistically tiny intervals
+
+            speed = distance / delta
+
+# Clamp acceleration to realistic human mouse movement
+            raw_acceleration = (speed - self.last_speed) / delta
+            acceleration = max(min(raw_acceleration, 4000), -4000)
+
+            self.events.append({
+                "time": now,
+                "distance": distance,
+                "speed": speed,
+                "acceleration": acceleration,
+                "dx": dx,
+                "dy": dy
+            })
+
+            self.last_speed = speed
             self.last_position = (x, y)
             self.last_move_time = now
-            self.trim()
+
+            self.trim_events(now)
+
+    # -----------------------------------------------------
 
     def on_click(self, x, y, button, pressed):
 
         if not pressed:
             return
 
-        now = time.time()
-
         with self.lock:
-
-            self.events.append({
-                "time": now,
-                "type": "click"
-            })
-
             if button == mouse.Button.left:
-                self.left += 1
+                self.left_clicks += 1
+            else:
+                self.right_clicks += 1
 
-            elif button == mouse.Button.right:
-                self.right += 1
-
-            elif button == mouse.Button.middle:
-                self.middle += 1
-
-            self.trim()
+    # -----------------------------------------------------
 
     def on_scroll(self, x, y, dx, dy):
 
         now = time.time()
 
-        direction = 1 if dy > 0 else -1
-
         with self.lock:
 
-            if (
-                self.last_scroll_direction != 0
-                and direction != self.last_scroll_direction
-            ):
-                self.direction_changes += 1
-
-            self.last_scroll_direction = direction
-
-            self.events.append({
+            self.scroll_events.append({
                 "time": now,
-                "type": "scroll",
-                "velocity": abs(dy)
+                "velocity": abs(dy),
+                "direction": np.sign(dy)
             })
 
-            self.trim()
+            self.trim_events(now)
+
+    # -----------------------------------------------------
+
+    def calculate_entropy(self, speeds):
+
+        if len(speeds) < 2:
+            return 0
+
+        hist, _ = np.histogram(speeds, bins=8)
+
+        probabilities = hist / hist.sum()
+
+        entropy = 0
+
+        for p in probabilities:
+            if p > 0:
+                entropy -= p * math.log2(p)
+
+        return entropy
+
+    # -----------------------------------------------------
 
     def calculate_metrics(self):
 
@@ -142,65 +169,133 @@ class MouseTracker:
 
             now = time.time()
 
-            self.trim()
+            self.trim_events(now)
 
-            moves = [e for e in self.events if e["type"] == "move"]
-            scrolls = [e for e in self.events if e["type"] == "scroll"]
-            clicks = [e for e in self.events if e["type"] == "click"]
+            moves = list(self.events)
 
-            elapsed = WINDOW_SECONDS
-
-            distance = sum(e["distance"] for e in moves)
-
-            speed = distance / elapsed
-
-            acceleration = speed - self.previous_speed
-            self.previous_speed = speed
-
-            micro = sum(e["distance"] < 5 for e in moves)
-
-            jitter = (
-                sum(abs(e["speed"] - speed) for e in moves)
-                / max(len(moves), 1)
+            elapsed = max(
+                WINDOW_SECONDS,
+                now - self.start_time
             )
 
-            bursts = sum(e["speed"] > speed * 1.5 for e in moves)
+            if len(moves) == 0:
 
-            idle = 1 if len(moves) == 0 else 0
+                return {
+                    "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                    "mouse_speed": 0,
+                    "mouse_acceleration": 0,
+                    "mouse_jitter": 0,
+                    "cursor_distance": 0,
+                    "scroll_velocity": 0,
+                    "movement_entropy": 0,
+                    "mouse_idle_ratio": 1,
+                    "click_rate": 0,
+                    "left_clicks": self.left_clicks,
+                    "right_clicks": self.right_clicks,
+                    "movement_bursts": 0,
+                    "micro_movements": 0,
+                    "session_duration_sec": round(
+                        now - self.start_time,
+                        2
+                    )
+                }
 
-            scroll_velocity = sum(e["velocity"] for e in scrolls)
+            speeds = [m["speed"] for m in moves]
+
+            accelerations = [m["acceleration"] for m in moves]
+
+            distances = [m["distance"] for m in moves]
+
+            mouse_speed = min(np.mean(speeds), 2000)
+
+            mouse_acceleration = np.clip(np.mean(accelerations), -4000, 4000)
+
+            cursor_distance = np.sum(distances)
+
+            mouse_jitter = np.std(distances)
+
+            movement_entropy = self.calculate_entropy(speeds)
+
+            micro_movements = sum(
+                1 for d in distances if d < 5
+            )
+
+            movement_bursts = sum(
+                1 for s in speeds if s > 1200
+            )
+
+            idle_time = 0
+
+            timestamps = [m["time"] for m in moves]
+
+            for i in range(1, len(timestamps)):
+                pause = timestamps[i] - timestamps[i - 1]
+
+                if pause > 0.4:
+                    idle_time += pause
+
+            mouse_idle_ratio = min(
+                idle_time / WINDOW_SECONDS,
+                1
+            )
+
+            scroll_velocity = (
+                np.mean(
+                    [s["velocity"] for s in self.scroll_events]
+                )
+                if self.scroll_events
+                else 0
+            )
+
+            click_rate = (
+                (self.left_clicks + self.right_clicks)
+                / WINDOW_SECONDS
+            )
 
             return {
+
                 "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
 
-                "mouse_speed": round(speed, 2),
-                "cursor_distance": round(distance, 2),
+                "mouse_speed": round(mouse_speed, 2),
+
+                "mouse_acceleration": round(
+                    mouse_acceleration,
+                    2
+                ),
+
+                "mouse_jitter": round(mouse_jitter, 2),
+
+                "cursor_distance": round(cursor_distance, 2),
 
                 "scroll_velocity": round(scroll_velocity, 2),
-                "scroll_direction_changes": self.direction_changes,
 
-                "left_clicks": self.left,
-                "right_clicks": self.right,
-                "middle_clicks": self.middle,
+                "movement_entropy": round(
+                    movement_entropy,
+                    3
+                ),
 
-                "click_rate": round(len(clicks) / elapsed, 2),
+                "mouse_idle_ratio": round(
+                    mouse_idle_ratio,
+                    3
+                ),
 
-                "movement_acceleration": round(acceleration, 2),
+                "click_rate": round(click_rate, 2),
 
-                "micro_movements": micro,
+                "left_clicks": self.left_clicks,
 
-                "mouse_jitter": round(jitter, 2),
+                "right_clicks": self.right_clicks,
 
-                "movement_bursts": bursts,
+                "movement_bursts": movement_bursts,
 
-                "mouse_idle_ratio": idle,
+                "micro_movements": micro_movements,
 
-                "active_time": round(elapsed * (1 - idle), 2),
-
-                "idle_time": round(elapsed * idle, 2),
-
-                "session_duration_sec": round(now - self.start_time, 2),
+                "session_duration_sec": round(
+                    now - self.start_time,
+                    2
+                )
             }
+
+    # -----------------------------------------------------
 
     def stream(self):
 
@@ -213,15 +308,19 @@ class MouseTracker:
             )
 
 
+# =========================================================
+
 def run(stop_event=None):
 
     tracker = MouseTracker()
 
-    if stop_event:
+    if stop_event is not None:
         tracker.stop_event = stop_event
 
-    worker = threading.Thread(target=tracker.stream, daemon=True)
-    worker.start()
+    threading.Thread(
+        target=tracker.stream,
+        daemon=True
+    ).start()
 
     listener = mouse.Listener(
         on_move=tracker.on_move,

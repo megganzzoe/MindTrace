@@ -1,0 +1,20 @@
+
+MindTrace TabNet Evaluation
+
+Dataset Size : 5100
+Test Size    : 765
+
+Accuracy     : 100.00%
+Precision    : 100.00%
+Recall       : 100.00%
+F1 Score     : 100.00%
+ROC-AUC      : 1.000
+Balanced Acc : 100.00%
+MCC          : 1.000
+Kappa        : 1.000
+Log Loss     : 0.0003
+
+Latency      : 12.365 ms
+Batch Time   : 88.08 ms
+Throughput   : 8684.9 predictions/sec
+Model Size   : 0.468 MB
